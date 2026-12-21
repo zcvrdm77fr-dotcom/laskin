@@ -9,7 +9,7 @@ import { inputs } from './ui/fields.js';
 import { receipt, comparison, listing } from './ui/results.js';
 import { examples } from './ui/home.js';
 import { partner } from './ui/layout.js';
-import { basePath, nav, esc, fmt, ico, iconBtn, btn, a, plain } from './ui/base.js';
+import { directoryUrl, basePath, nav, esc, fmt, ico, iconBtn, btn, a, plain } from './ui/base.js';
 import { feedbackAddress } from './data/partners.js';
 const $ = (s)=>document.querySelector(s);
 const $$ = (s)=>Array.from(document.querySelectorAll(s));
@@ -299,7 +299,7 @@ function budgetSave() {
     if (store()) {
         demo = false;
         shared = false;
-        history.replaceState(null, '', basePath + '/yhdistelma');
+        history.replaceState(null, '', basePath + '/yhdistelma/');
         show();
         toast('Budjetti tallennettu tähän selaimeen.');
     }
@@ -343,7 +343,7 @@ document.addEventListener('click', async (e)=>{
         case 'share':
             {
                 const path = i === 6 ? budgetUrl(saved, opts) : link(i, s, routeInfo.path);
-                await copy(location.origin + basePath + path, 'Laskelman linkki kopioitu.');
+                await copy(location.origin + basePath + directoryUrl(path), 'Laskelman linkki kopioitu.');
                 break;
             }
         case 'print':
