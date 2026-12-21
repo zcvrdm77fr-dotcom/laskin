@@ -28,7 +28,10 @@ export const ico=(k:string,w=19)=>`<svg aria-hidden="true" width="${w}" height="
 export const symbols=['car','pc','home','license','pay','bolt']
 export const number=(i:number)=>String(i+1).padStart(2,'0')
 export const basePath=typeof document==='undefined'?'':document.documentElement.dataset.base||''
-export const a=(href:string,label:string,cls='')=>`<a href="${esc(href.startsWith('/')?basePath+href:href)}" class="${cls}">${label}</a>`
+// GitHub Pages palvelee sivut hakemistoista. Säilytä kysely ja ankkuri.
+export const directoryUrl=(path:string)=>path.replace(/^\/[^?#]*/,part=>
+ part.endsWith('/')||part.includes('.')?part:part+'/')
+export const a=(href:string,label:string,cls='')=>`<a href="${esc(href.startsWith('/')?basePath+directoryUrl(href):href)}" class="${cls}">${label}</a>`
 export const btn=(action:string,label:string,cls='btn',attr='')=>`<button type="button" class="${cls}" data-action="${action}" ${attr}>${label}</button>`
 export const iconBtn=(action:string,label:string,icon:string,cls='iconBtn')=>btn(action,ico(icon,22),cls,`title="${label}" aria-label="${label}"`)
 export const nav=(i:number)=>paths.slice(0,6).map((_,j)=>a(url(j),titles[j],i===j?'current':'')).join('')

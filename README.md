@@ -80,7 +80,7 @@ Julkaise `dist/`-hakemiston sisältö valitsemaasi polkuun. Palvelimen pitää o
 | [src/data/hardware.ts](src/data/hardware.ts) | Komponentit, hinnat, tehot ja arvokertoimet. |
 | [src/data/power.ts](src/data/power.ts) | Laiteprofiilit, tariffit ja sähkövero. |
 | [src/data/editorial.ts](src/data/editorial.ts) | Kaavojen kuvaukset, lähteet ja usein kysytyt kysymykset. |
-| [src/data/partners.ts](src/data/partners.ts) | Mainospaikkojen osoitteet sekä palautteen kohde. Tyhjä kumppaniosoite näyttää esimerkin. |
+| [src/data/partners.ts](src/data/partners.ts) | Mainospaikkojen osoitteet sekä palautteen kohde. Tyhjä kumppaniosoite piilottaa linkin. |
 | [src/catalog.ts](src/catalog.ts) | Reitit, esiasetukset ja laskurien rekisteri. |
 | [src/state.ts](src/state.ts) ja [src/update.ts](src/update.ts) | Syötteiden rajat, linkkien käsittely ja toisiinsa vaikuttavien kenttien päivitykset. |
 | [src/ui](src/ui/), [src/client.ts](src/client.ts) ja [public/site.css](public/site.css) | Sivupohjat, omat SVG-piirrokset, selainlogiikka ja tyylit. |
@@ -92,9 +92,17 @@ Lähtökohtana on **joulukuu 2026**. Vuokrat, autokoulupaketit, palkkahaarukat, 
 
 Verojen ja maksujen päivittämisessä käytettäviä lähteitä ovat [valtion tuloveroasteikko](https://www.finlex.fi/fi/lainsaadanto/2025/1140), [kunta- ja kirkollisverot](https://www.finlex.fi/fi/lainsaadanto/saadoskokoelma/2025/1012), [sosiaalivakuutusmaksut](https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/), [Traficomin hinnasto](https://www.traficom.fi/fi/hinnat/tieliikenteen-tutkinto-ja-lupapalvelujen-asiakashinnat) ja [sähkön verotaulukko](https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/valmisteverotus/sahkovero/verotaulukot). Päivitä samalla päiväys, menetelmät ja vastaavat testit. Säilytä esiasetusten järjestys, sillä jakolinkit käyttävät niiden indeksejä.
 
+## Hakukoneet ja mainokset
+
+[XML-sivukartta](https://zcvrdm77fr-dotcom.github.io/laskin/sitemap.xml) sisältää kaikkien sivujen ensisijaiset osoitteet. [src/search.ts](src/search.ts) tuottaa hakukuvaukset samoista oletuksista kuin laskuri. Laskelmien jakolinkit viittaavat hakukoneille aina laskurin pysyvään osoitteeseen. Säilytä Googlen omistajuusvahvistus, kun päivität sivustoa.
+
+GitHub Pages ‑julkaisussa etusivun ja laskurien alla on yksi mukautuva AdSense-paikka. [public/adsense.js](public/adsense.js) ohittaa kyselyparametreja sisältävät osoitteet ja upotukset. Mainospyyntö odottaa Googlen suostumusrajapinnan vastausta. Oma budjetti ja tietosivut eivät lataa mainosskriptiä.
+
+Mainosten näyttäminen edellyttää Googlelta hyväksyttyä sivustoa ja toimivaa suostumusviestiä. Julkaise [public/ads.txt](public/ads.txt) myös isäntänimen juuressa osoitteessa `https://zcvrdm77fr-dotcom.github.io/ads.txt`. Projektipolku `/laskin/ads.txt` ei yksin riitä. Vastaavasti hakurobotit lukevat `robots.txt`-tiedoston juuresta. Muille osoitteille tehdyt koontiversiot eivät käytä tämän julkaisun mainostiliä tai omistajuusvahvistusta.
+
 ## Tietosuoja ja palaute
 
-Budjetti tallentuu selaimen `localStorage`-muistiin. Jokaisesta laskurista voi tallentaa yhden ajankohtaisen laskelman. Jaettu osoite sisältää vertailuun tarvittavat muutetut arvot ja voi näkyä selaushistoriassa tai palvelimen lokeissa. Tarkista, mitä jaat. Ulkopuolisia seurantaskriptejä ei ladata.
+Budjetti tallentuu selaimen `localStorage`-muistiin. Jokaisesta laskurista voi tallentaa yhden ajankohtaisen laskelman. Jaettu osoite sisältää vertailuun tarvittavat muutetut arvot ja voi näkyä selaushistoriassa tai palvelimen lokeissa. Tarkista, mitä jaat.
 
 Voit ilmoittaa virheestä [GitHub Issuesissa](https://github.com/zcvrdm77fr-dotcom/laskin/issues). Käytä esimerkkilukuja ja jätä henkilötiedot pois. Sivuston palautelomake avaa luonnoksen käyttäjän tarkistettavaksi.
 

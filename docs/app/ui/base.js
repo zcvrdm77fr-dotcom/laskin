@@ -51,7 +51,8 @@ export const symbols = [
 ];
 export const number = (i)=>String(i + 1).padStart(2, '0');
 export const basePath = typeof document === 'undefined' ? '' : document.documentElement.dataset.base || '';
-export const a = (href, label, cls = '')=>`<a href="${esc(href.startsWith('/') ? basePath + href : href)}" class="${cls}">${label}</a>`;
+export const directoryUrl = (path)=>path.replace(/^\/[^?#]*/, (part)=>part.endsWith('/') || part.includes('.') ? part : part + '/');
+export const a = (href, label, cls = '')=>`<a href="${esc(href.startsWith('/') ? basePath + directoryUrl(href) : href)}" class="${cls}">${label}</a>`;
 export const btn = (action, label, cls = 'btn', attr = '')=>`<button type="button" class="${cls}" data-action="${action}" ${attr}>${label}</button>`;
 export const iconBtn = (action, label, icon, cls = 'iconBtn')=>btn(action, ico(icon, 22), cls, `title="${label}" aria-label="${label}"`);
 export const nav = (i)=>paths.slice(0, 6).map((_, j)=>a(url(j), titles[j], i === j ? 'current' : '')).join('');

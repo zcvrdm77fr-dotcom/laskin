@@ -9,7 +9,7 @@ import {inputs} from './ui/fields.ts'
 import {receipt,comparison,listing} from './ui/results.ts'
 import {examples} from './ui/home.ts'
 import {partner} from './ui/layout.ts'
-import {basePath,nav,esc,fmt,ico,iconBtn,btn,a,plain} from './ui/base.ts'
+import {directoryUrl,basePath,nav,esc,fmt,ico,iconBtn,btn,a,plain} from './ui/base.ts'
 import {feedbackAddress} from './data/partners.ts'
 
 const $=(s:string):any=>document.querySelector(s)
@@ -189,7 +189,7 @@ document.addEventListener('change',(e:any)=>{
 function budgetSave(){
  if(store()){
   demo=false;shared=false
-  history.replaceState(null,'',basePath+'/yhdistelma')
+  history.replaceState(null,'',basePath+'/yhdistelma/')
   show();toast('Budjetti tallennettu tähän selaimeen.')
  }
 }
@@ -211,7 +211,7 @@ document.addEventListener('click',async(e:any)=>{
   case 'drawer':modal('Erittely','<div id="drawerReceipt">'+$('.receipt').innerHTML+'</div>','drawer');break
   case 'share':{
    const path=i===6?budgetUrl(saved,opts):link(i,s,routeInfo.path)
-   await copy(location.origin+basePath+path,'Laskelman linkki kopioitu.');break
+   await copy(location.origin+basePath+directoryUrl(path),'Laskelman linkki kopioitu.');break
   }
   case 'print':window.print();break
   case 'reset':s=start(routeInfo);sort=[-1,1];show();toast('Oletusarvot palautettu.');break

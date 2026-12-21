@@ -1,11 +1,11 @@
 import {rm,mkdir,readFile,writeFile,cp,readdir} from 'node:fs/promises'
 import {stripTypeScriptTypes} from 'node:module'
-import {engines,route,routes,start,titles,url} from './src/catalog.ts'
+import {engines,routes,titles,url} from './src/catalog.ts'
 import {notes} from './src/data/editorial.ts'
 import {header,footer} from './src/ui/layout.ts'
 import {page} from './src/ui/page.ts'
-import {esc} from './src/ui/base.ts'
-import {valueText} from './src/ui/results.ts'
+import {esc,directoryUrl} from './src/ui/base.ts'
+import {snippet,searchTitle} from './src/search.ts'
 const pages=process.argv.includes('--pages')
 const output=pages?'docs':'dist'
 const origin=new URL(process.env.SITE_URL||(pages?'https://zcvrdm77fr-dotcom.github.io/laskin/':'https://paljonko.fi/'))
@@ -21,25 +21,40 @@ for(const file of await readdir('src',{recursive:true})){
  const js=stripTypeScriptTypes(await readFile('src/'+file,'utf8'),{mode:'transform'}).replaceAll(".ts'",".js'").replaceAll('.ts"','.js"')
  await writeFile(target,js)
 }
+const production=origin.href==='https://zcvrdm77fr-dotcom.github.io/laskin/'
+const publisher='ca-pub-7506133239289138'
+const slot=`<aside class="publisher-slot" aria-label="Mainos" hidden><small>Mainos</small>
+ <ins class="adsbygoogle" style="display:block" data-publisher-slot data-ad-client="${publisher}" data-ad-slot="3784374205" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`
+const verification='<meta name="google-site-verification" content="rCG6U6lHoq-s-YVSd0uUlN5StlxalletKWqstEqHhJQ">'
+if(production){
+ const file='google16cff88786f1f692.html'
+ await writeFile(output+'/'+file,'google-site-verification: '+file)
+}else{
+ await rm(output+'/ads.txt')
+}
 const all=[]
 for(const r of routes){
- const {i,title,path}=r,canonical=root+path
+ const {i,path}=r,title=searchTitle(r),canonical=root+directoryUrl(path)
  const dir=output+path
  await mkdir(dir,{recursive:true})
  const calc=engines[i]
- const desc=calc?title+'. Esimerkkilaskelman tulos on '+valueText(i,calc(start(r)).value)+'. '+notes[i].intro:
+ const ads=production && i>=-1 && i<6
+ const desc=snippet(r)||
  ['Yhdistä sähkö, auto, koti ja palkka yhdeksi budjetiksi.','Tutustu laskukaavoihin, tietolähteisiin ja oletusarvoihin.','Lue maksuttomista laskureista, rahoituksesta ja tietosuojasta.'][i-6]||'Laske ja vertaile arjen kustannuksia Suomessa. Kuusi ilmaista laskuria autoihin, asumiseen, tietokoneisiin, ajokorttiin, palkkaan ja sähköön.'
  const crumbs=[['Etusivu','/']]
  if(i>=0)crumbs.push([titles[i],url(i)])
  if(path.split('/').length>2)crumbs.push([r.label,path])
- const schema=[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,u],j)=>({'@type':'ListItem',position:j+1,name,item:root+u}))}]
+ const schema=[{'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,u],j)=>({'@type':'ListItem',position:j+1,name,item:root+directoryUrl(u)}))}]
  if(calc||i===6)schema.push({'@type':'WebApplication',name:title,inLanguage:'fi',operatingSystem:'Web',applicationCategory:'FinanceApplication',url:canonical,offers:{'@type':'Offer',price:0,priceCurrency:'EUR'}})
  if(calc)schema.push({'@type':'FAQPage',mainEntity:notes[i].faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))})
- const content=(header(i)+'<main class="wrap" id="sisalto">'+page(r)+'</main>'+footer()).replaceAll('href="/','href="'+base+'/')
+ const body=page(r,path.split('/').length>2?desc:'')
+ const content=(header(i)+'<main class="wrap" id="sisalto">'+body+(ads?slot:'')+'</main>'+footer()).replaceAll('href="/','href="'+base+'/')
  const html=`<!doctype html>
 <html lang="fi" data-base="${base}" data-route="${path}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f1"><meta name="referrer" content="no-referrer">
 <title>${esc(title)} | Paljonko.fi</title><meta name="description" content="${esc(desc)}">
+<meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website">
+${production&&i===-1?verification:''}${ads?`<meta name="google-adsense-account" content="${publisher}"><script defer src="${base}/adsense.js"></script>`:''}
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(title)} | Paljonko.fi"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="fi_FI">
 <link rel="icon" href="${base}/mark.svg"><link rel="preload" href="${base}/inter.woff2" as="font" type="font/woff2" crossorigin><link href="${base}/site.css" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>

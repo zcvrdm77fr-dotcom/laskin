@@ -45,7 +45,7 @@ export function buttons(i:number,s:any){
  const idx=[s.model,s.rig,s.city,s.city,s.job,s.items?.[s.active]?.id][i]
  return quick[i].map(j=>btn('preset:'+j,i===0&&j!==6?['Corolla','Octavia','ID.4','Model 3','XC60','BMW 320d'][j]:presets[i][j][0],j===idx?'btn selected':'btn',`aria-pressed="${j===idx}"`)).join('')
 }
-export function page(r:Route){
+export function page(r:Route,exampleText=''){
  const i=r.i
  if(i===-1)return home()
  if(i>6)return info(r)
@@ -54,6 +54,6 @@ export function page(r:Route){
  return top(r,notes[i].intro)+`<div class="presetRow"><div class="presets" id="presets">${buttons(i,s)}</div>${btn('reset',ico('reset',16)+'Palauta','reset')}</div>
  <div class="work"><div class="left"><div id="inputs" class="inputs">${inputs(i,s)}</div>
  <section class="compare" id="vertailu">${comparison(i,s,x)}${partner(i,true)}</section>
- ${after(i)}</div><div class="side" id="side">${receipt(i,s,x)}</div></div>
+ ${after(i,exampleText)}</div><div class="side" id="side">${receipt(i,s,x)}</div></div>
  <div id="dock">${dock(i,x.value)}</div>`
 }

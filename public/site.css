@@ -255,3 +255,8 @@ textarea{margin:16px 0;resize:vertical}
 @media(max-width:350px){.budgetLink{font-size:0;gap:3px}.budgetLink svg{display:block;width:21px}.budgetLink .badge{font-size:.76rem}.logo{white-space:nowrap}.field .box{width:109px}.box{gap:4px;padding:8px}.box span{font-size:.75rem}.group,.receipt{padding:14px}.ticket{padding:12px}.ticket h2{font-size:.97rem}.sample{font-size:.78rem}.sample b{font-size:.82rem}.sample svg:first-child{width:16px}.heading a{font-size:.75rem}.heading h2{font-size:1.45rem}}
 @media(min-width:761px){.side:has(.receipt details[open]){max-height:calc(100vh - 34px);overflow-y:auto;scrollbar-width:thin}}
 @media print{.side:has(.receipt details[open]){max-height:none;overflow:visible}.receipt .inside{padding-bottom:0}.receipt details[open] .inside .entry{padding:2px 0}}
+
+.publisher-slot{margin:36px auto;max-width:970px;text-align:center;clear:both}
+.publisher-slot small{display:block;color:#556459;font-size:12px;margin:0 auto 8px}
+.publisher-slot[hidden],.publisher-slot:has(ins[data-ad-status="unfilled"]){display:none}
+@media print{.publisher-slot{display:none!important}}

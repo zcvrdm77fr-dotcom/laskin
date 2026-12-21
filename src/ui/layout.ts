@@ -21,15 +21,15 @@ export function top(r:Route,desc:string,actions=true){
 }
 export function partner(i:number,compact=false){
  const [title,note,href]=partners[i]
- if(compact&&!href)return ''
- return `<aside class="partner"><small>${href?'Mainoslinkki':'Esimerkki mainospaikasta'}</small>
- ${href?a(href,title,'ad'):'<b>'+title+'</b>'}${compact?'':'<p>'+note+'</p>'}${a('/tietoa#rahoitus','Tietoa rahoituksesta')}</aside>`
+ if(!href)return ''
+ return `<aside class="partner"><small>Mainoslinkki</small>
+ ${a(href,title,'ad')}${compact?'':'<p>'+note+'</p>'}${a('/tietoa#rahoitus','Tietoa rahoituksesta')}</aside>`
 }
 const sources=(i:number)=>`<p>${notes[i].source}</p><p>Oletukset on koottu 21.12.2026. Hintoja ei haeta reaaliajassa.</p><div class="links">${notes[i].links.map(([name,href])=>a(href,name)).join('')}</div>`
-export function after(i:number){
+export function after(i:number,example=''){
  const other=[[5,4,3],[5,4],[4,5,0],[0,4],[2,6],[1,0,2]][i]
  const n=notes[i]
- return `<section class="reading"><h2>Laskentaperusteet</h2>${fold('Miten tämä lasketaan?','<p>'+n.formula+'</p>')}${fold('Oletusarvot ja lähteet',sources(i))}
+ return `<section class="reading">${example?'<h2>Esimerkki oletusarvoilla</h2><p>'+esc(example)+'</p>':''}<h2>Laskentaperusteet</h2>${fold('Miten tämä lasketaan?','<p>'+n.formula+'</p>')}${fold('Oletusarvot ja lähteet',sources(i))}
  <h2>Usein kysyttyä</h2>${n.faq.map(([q,v])=>fold(q,'<p>'+v+'</p>')).join('')}
  <h2>Katso myös</h2><div class="links">${other.map(j=>a(url(j),titles[j])).join('')}</div>
  ${fold('Kaikki esimerkit',`<div class="links">${presets[i].map(([n],j)=>a(url(i,j),n)).join('')}</div>`)}</section>`
@@ -39,8 +39,12 @@ export function info(r:Route){
  ${notes.map((n,i)=>`<h2>${a(url(i),titles[i])}</h2><p>${n.formula}</p>${sources(i)}`).join('')}</section>`:
  top(r,'Paljonko.fi auttaa vertaamaan arjen menoja ennen päätöstä.',false)+`<section class="article"><h2>Kuusi maksutonta laskuria</h2>
  <p>Laske auton, asunnon tai sähkön kustannukset, arvioi pelikoneen hinta ja suunnittele ajokortin hankintaa. Voit yhdistää luvut palkkaasi omassa budjetissa. ${a('/menetelmat','Tutustu laskentaan.')}</p>
- <h2 id="rahoitus">Miten rahoitamme sivuston?</h2><p>Mahdollisista mainoslinkeistä voidaan maksaa meille palkkio. Ne merkitään sanalla ”Mainoslinkki”. Kumppanit eivät muuta laskentaa tai vertailujen järjestystä. Esimerkkipaikat eivät ole voimassa olevia tarjouksia.</p>
+ <h2 id="rahoitus">Miten rahoitamme sivuston?</h2><p>Etusivulla ja laskureissa voidaan näyttää Google AdSense ‑mainoksia. Mainokset ja mahdolliset mainoslinkit on merkitty erikseen. Mainostajat eivät vaikuta laskentaan tai tulosten järjestykseen.</p>
  <h2>Tietosuoja</h2><p>Laskenta tapahtuu selaimessasi. Budjettiin tallentamasi tiedot säilyvät tämän selaimen paikallisessa tallennustilassa. Voit poistaa ne budjettisivulta. Jaetun linkin osoite sisältää laskelman luvut. Linkki voi jäädä selaushistoriaan ja palvelimen lokiin. Älä liitä mukaan henkilö- tai yhteystietoja.</p>
+ <h2>Google-mainokset ja evästeet</h2>
+ <p>Kun selain ottaa yhteyttä Googleen mainoksia ja suostumuskyselyä varten, Google saa esimerkiksi IP-osoitteen ja selaintietoja. Google ja sen kumppanit voivat käyttää evästeitä ja laitetunnisteita mainosten näyttämiseen, kohdentamiseen ja tehokkuuden mittaamiseen valintojesi mukaan.</p>
+ <p>Voit kieltäytyä mainosevästeistä ja silti käyttää kaikkia laskureita. Kun Googlen suostumusviesti on käytössä, voit muuttaa valintaasi tai perua suostumuksen sivun alareunan tietosuoja-asetuksista. ${a('https://policies.google.com/technologies/partner-sites?hl=fi','Näin Google käyttää tietoja kumppanisivustoilla.')}</p>
+ <p>Oma budjetti, tietosivu ja laskentamenetelmät toimivat ilman mainoskoodia. Sitä ei ladata myöskään laskelmalinkissä, jonka osoite sisältää syötettyjä arvoja.</p>
  <h2 id="palaute">Anna palautetta</h2><p>${feedbackAddress?'Palaute avautuu GitHubissa tarkistettavaksi. Julkaistu palaute näkyy kaikille, joten jätä henkilötiedot pois.':'Voit luoda palautetekstin ja kopioida sen. Lomake ei lähetä tietoja.'}</p>
  <label>Aihe<select id="topic"><option>Korjaus laskuriin</option><option>Uusi laskuri</option><option>Muu palaute</option></select></label>
  <label>Viesti<textarea id="message" rows="5" maxlength="2500"></textarea></label>${btn('feedback',feedbackAddress?'Avaa palaute GitHubissa':'Kopioi palaute','btn primary')}</section>`
