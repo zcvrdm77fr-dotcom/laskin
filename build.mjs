@@ -54,16 +54,17 @@ for(const r of routes){
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f6f5f1"><meta name="referrer" content="no-referrer">
 <title>${esc(title)} | Paljonko.fi</title><meta name="description" content="${esc(desc)}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta property="og:url" content="${canonical}"><meta property="og:type" content="website">
-${production&&i===-1?verification:''}${ads?`<meta name="google-adsense-account" content="${publisher}"><script defer src="${base}/adsense.js"></script>`:''}
+${production&&i===-1?verification:''}${production?`<meta name="google-adsense-account" content="${publisher}">`:''}${ads?`<script defer src="${base}/adsense.js"></script>`:''}
 <link rel="canonical" href="${canonical}"><meta property="og:title" content="${esc(title)} | Paljonko.fi"><meta property="og:description" content="${esc(desc)}"><meta property="og:locale" content="fi_FI">
 <link rel="icon" href="${base}/mark.svg"><link rel="preload" href="${base}/inter.woff2" as="font" type="font/woff2" crossorigin><link href="${base}/site.css" rel="stylesheet">
 <script type="application/ld+json">${JSON.stringify({'@context':'https://schema.org','@graph':schema})}</script>
 <script type="module" src="${base}/app/client.js"></script></head><body class="${i===-1?'home':i<=6?'calculator':''}">${content}</body></html>`
  if(/NaN|undefined|Infinity/.test(html)||html.split('<h1>').length!==2)throw new Error(path)
  await writeFile(dir+'/index.html',html)
- all.push('<url><loc>'+canonical+'</loc></url>')
+ all.push(canonical)
 }
-await writeFile(output+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+all.join('')+'</urlset>')
+await writeFile(output+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+all.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
+await writeFile(output+'/sitemap.txt',all.join('\n')+'\n')
 await writeFile(output+'/robots.txt','User-agent: *\nAllow: /\nSitemap: '+root+'/sitemap.xml\n')
 await writeFile(output+'/.nojekyll','')
 await writeFile(output+'/404.html',`<!doctype html><html lang="fi"><meta charset="utf-8"><title>Sivua ei löytynyt | Paljonko.fi</title><link rel="stylesheet" href="${base}/site.css"><main class="wrap article"><h1>Sivua ei löytynyt</h1><a href="${base}/">Palaa laskureihin</a></main></html>`)

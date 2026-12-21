@@ -94,7 +94,7 @@ Verojen ja maksujen päivittämisessä käytettäviä lähteitä ovat [valtion t
 
 ## Hakukoneet ja mainokset
 
-[XML-sivukartta](https://zcvrdm77fr-dotcom.github.io/laskin/sitemap.xml) sisältää kaikkien sivujen ensisijaiset osoitteet. [src/search.ts](src/search.ts) tuottaa hakukuvaukset samoista oletuksista kuin laskuri. Laskelmien jakolinkit viittaavat hakukoneille aina laskurin pysyvään osoitteeseen. Säilytä Googlen omistajuusvahvistus, kun päivität sivustoa.
+[XML-sivukartta](https://zcvrdm77fr-dotcom.github.io/laskin/sitemap.xml) sisältää kaikkien sivujen ensisijaiset osoitteet. Sama luettelo on saatavana myös [tekstitiedostona](https://zcvrdm77fr-dotcom.github.io/laskin/sitemap.txt). [src/search.ts](src/search.ts) tuottaa hakukuvaukset samoista oletuksista kuin laskuri. Laskelmien jakolinkit viittaavat hakukoneille aina laskurin pysyvään osoitteeseen. Säilytä Googlen omistajuusvahvistus, kun päivität sivustoa.
 
 GitHub Pages ‑julkaisussa etusivun ja laskurien alla on yksi mukautuva AdSense-paikka. [public/adsense.js](public/adsense.js) ohittaa kyselyparametreja sisältävät osoitteet ja upotukset. Mainospyyntö odottaa Googlen suostumusrajapinnan vastausta. Oma budjetti ja tietosivut eivät lataa mainosskriptiä.
 

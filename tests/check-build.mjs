@@ -11,6 +11,7 @@ const root=origin.replace(/\/$/,'')
 const production=root==='https://zcvrdm77fr-dotcom.github.io/laskin'
 assert.deepEqual(urls,[...pages].map(p=>root+p))
 assert.equal(new Set(urls).size,routes.length)
+assert.deepEqual((await readFile(folder+'/sitemap.txt','utf8')).trim().split('\n'),urls)
 if(production){
  assert.equal((await readFile(folder+'/ads.txt','utf8')).trim(),'google.com, pub-7506133239289138, DIRECT, f08c47fec0942fa0')
 }
@@ -30,7 +31,7 @@ for(const {path,i} of routes){
  assert.equal(html.includes('name="google-site-verification"'),production&&i===-1)
  const ads=production&&i>=-1&&i<=5
  assert.equal(html.includes('/adsense.js'),ads)
- assert.equal(html.includes('google-adsense-account'),ads)
+ assert.equal(html.includes('google-adsense-account'),production)
  assert.equal((html.match(/data-ad-slot="3784374205"/g)||[]).length,Number(ads))
  if(ads)slots++
  const schema=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])
