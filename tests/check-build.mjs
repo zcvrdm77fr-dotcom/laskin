@@ -55,3 +55,13 @@ const reached=new Set(['/'])
 for(const p of reached)for(const t of links.get(p))reached.add(t)
 assert.deepEqual(reached,pages)
 console.log(folder, pages.size,'sivua,',slots,'mainospaikkaa ja',count,'sisäistä linkkiä tai resurssia tarkistettu.')
+
+if(production){
+ const rootHtml=await readFile('pages-root/index.html','utf8')
+ assert.ok(rootHtml.includes('name="google-adsense-account" content="ca-pub-7506133239289138"'))
+ assert.equal(await readFile('pages-root/ads.txt','utf8'),await readFile(folder+'/ads.txt','utf8'))
+ assert.ok((await readFile('pages-root/robots.txt','utf8')).includes('Sitemap: '+root+'/sitemap.xml'))
+ for(const [,target] of rootHtml.matchAll(/(?:href|src)="\/laskin(\/[^"#]*)/g)){
+  await access(folder+target+(target.endsWith('/')?'index.html':''))
+ }
+}

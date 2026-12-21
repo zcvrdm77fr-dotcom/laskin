@@ -100,6 +100,10 @@ GitHub Pages ‑julkaisussa etusivun ja laskurien alla on yksi mukautuva AdSense
 
 Mainosten näyttäminen edellyttää Googlelta hyväksyttyä sivustoa ja toimivaa suostumusviestiä. Julkaise [public/ads.txt](public/ads.txt) myös isäntänimen juuressa osoitteessa `https://zcvrdm77fr-dotcom.github.io/ads.txt`. Projektipolku `/laskin/ads.txt` ei yksin riitä. Vastaavasti hakurobotit lukevat `robots.txt`-tiedoston juuresta. Muille osoitteille tehdyt koontiversiot eivät käytä tämän julkaisun mainostiliä tai omistajuusvahvistusta.
 
+### GitHub Pagesin juurihakemisto
+
+[pages-root/](pages-root/) on erillisen `zcvrdm77fr-dotcom.github.io`-käyttäjäsivuston julkaisuvalmis pohja. Se sisältää budjettioppaan, AdSensen vahvistustagin, `ads.txt`-tiedoston ja viittauksen laskurien sivukarttaan. `gh-pages`-haaran päivitys tässä repossa julkaisee vain `/laskin/`-polun. Jos juurisivustolla on jo sisältöä, yhdistä tiedostot sen omiin asetuksiin ennen julkaisua. Älä korvaa muiden julkaisijoiden `ads.txt`-rivejä tai muiden projektien hakurobottisääntöjä.
+
 ## Tietosuoja ja palaute
 
 Budjetti tallentuu selaimen `localStorage`-muistiin. Jokaisesta laskurista voi tallentaa yhden ajankohtaisen laskelman. Jaettu osoite sisältää vertailuun tarvittavat muutetut arvot ja voi näkyä selaushistoriassa tai palvelimen lokeissa. Tarkista, mitä jaat.
