@@ -44,9 +44,21 @@ Haku avautuu näppäimillä **Ctrl + K** tai **⌘ + K**. Hae esimerkiksi *Tampe
 
 ### GitHub Pages
 
-Repon [docs](docs/) sisältää valmiin Pages-version. Jos Pages ei vielä ole käytössä, valitse repon asetuksista **Settings → Pages → Deploy from a branch → main → /docs**. Oletusosoite on `https://zcvrdm77fr-dotcom.github.io/laskin/`, kun Pages on otettu käyttöön ja julkaisu on valmistunut.
+**[Avaa julkinen sivusto](https://zcvrdm77fr-dotcom.github.io/laskin/)**
 
-Muokkaa lähdetiedostoja, aja `npm run pages` ja tallenna myös päivitetty `docs/` samaan commitiin. Rakennus luo kohdehakemiston kokonaan uudelleen. Pidä esimerkiksi pysyvät kuvat ja mahdollinen oma `CNAME` lähdekansiossa `public/`. Julkaisu ei edellytä maksullisia lisäpalveluja.
+GitHub Pages julkaisee [gh-pages-haaran](https://github.com/zcvrdm77fr-dotcom/laskin/tree/gh-pages) juurihakemiston. Lähdekoodi ja rakennettu [docs](docs/)-kansio ovat `main`-haarassa. Pelkkä muutos `main`-haaraan ei päivitä julkista sivustoa.
+
+Tee muutokset lähdetiedostoihin ja aja `npm run check` sekä `npm run pages`. Tallenna myös päivitetty `docs/` samaan commitiin ja pushaa `main` GitHubiin. Rakennus luo kohdehakemiston uudelleen, joten pidä pysyvät kuvat ja mahdollinen oma `CNAME` lähdekansiossa `public/`.
+
+Julkaise tarkistetun `main`-haaran `docs/`-sisältö seuraavilla komennoilla Bashissa. Varmista ensin, että olet repon juuressa ja että edellinen julkaisu vastaa odotuksiasi.
+
+```bash
+git fetch origin main gh-pages &&
+julkaisu=$(git commit-tree origin/main:docs -p origin/gh-pages -m "Päivitä Paljonko.fi") &&
+git push origin "$julkaisu:refs/heads/gh-pages"
+```
+
+Tarkista [julkaisun tila](https://github.com/zcvrdm77fr-dotcom/laskin/actions) ja avaa julkinen sivusto, kun julkaisu on valmis.
 
 ### Oma verkkotunnus tai toinen polku
 
